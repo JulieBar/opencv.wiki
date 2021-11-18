@@ -1,4 +1,4 @@
-## The template for each new OpenCV Evolution Request (put some more verbose title of the evolution proposal here)
+## Add import for TFLite models format
 
 * Author: Julia Bareeva
 * Link: [#13918](https://github.com/opencv/opencv/issues/13918)
