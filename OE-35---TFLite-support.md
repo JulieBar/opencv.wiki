@@ -7,32 +7,23 @@
 * Complexity: 1-2 man-months
 
 ## Introduction and Rationale
-
-put some description of what is proposed, why it should be done, and what impact will it make on the library, community, world etc.
-
-Impact
-- Imported networks could be used on small devices
-- There is request from China OpenCV team and community
-- TFLite supports quantized network and could be good platform for quantization support experiments in OpenCV
-
-The downsize is that model file size is usually very large thus not very mobile-friendly.
-TensorFlow now provides tools to convert ".pb" to ".tflite", which makes model files more usable on mobile platforms. https://www.tensorflow.org/lite/convert/python_api
+TensorFlow Lite is a framework for on-device inference. Usually, a model file size can be very large but if we convert it to TFLite it can become mobile-friendly and be used on small devices. Also, TFLite supports quantized networks and could be a good platform for quantization support experiments in OpenCV.
 
 ## Proposed solution
-
-put any details of the implementation plan, proposed API etc.
-
-Technical details
-- Flatbuffer should be built from sources with OpenCV
-- A lot of layers already implemented and can be reused
+We can support import from *.tflite files in the same way we do for *.pb files (TensorFlow format). To do this, we need to be able to parse files in Flatbuffer format and generate schema.
+Technical details:
+- Flatbuffer should be built from sources with OpenCV; Build guide: https://google.github.io/flatbuffers/flatbuffers_guide_building.html
+- A lot of layers have already been implemented and can be reused
 - Additional layers to support: TFLite_Detection_PostProcess
 - Supported operating systems: Android, Windows, MacOS X, Linux
 - Schema file should be generated during build (via CMake)
-
+    - [TFLite Schema](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/schema/schema.fbs) can be built by
+     `./flatc -c ./schema.fbs --gen-mutable`
+    - [How to generate schema during build in CMake](https://github.com/google/flatbuffers/issues/5548)
 
 ## Impact on existing code, compatibility
 
-describe what effect will it have, how much changes we and our users will need to make, if any.
+In general, the existing interface shouldn't change much.
 
 ## Possible alternatives
 TFLite models can be converted to a frozen TensorFlow graphs:
